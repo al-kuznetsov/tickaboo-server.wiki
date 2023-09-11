@@ -30,7 +30,7 @@ License
 
 Each source file must specify the following license at the very top of the file:
 
-/*
+```/*
  * Copyright 2002-2022 the original author or authors.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -44,55 +44,56 @@ Each source file must specify the following license at the very top of the file:
  * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
  * See the License for the specific language governing permissions and
  * limitations under the License.
- */
+ */```
 
 Always check the date range in the license header. For example, if you've modified a file in 2022 whose header still reads:
 
-* Copyright 2002-2018 the original author or authors.
+```* Copyright 2002-2018 the original author or authors.```
 
 Then be sure to update it to 2022 accordingly:
 
-* Copyright 2002-2022 the original author or authors.
+```* Copyright 2002-2022 the original author or authors.```
 
 ## Import statements
 
 The import statements are structured as follow:
 
-    import static all other imports
+    ```import static all other imports
     blank line
     import all other imports
-    blank line    
+    blank line```    
 
-Static imports should not be used in production code, but they should be used in test code, especially for things like import static org.assertj.core.api.Assertions.assertThat;.
+Static imports should not be used in production code, but they should be used in test code, especially for things like ```import static org.assertj.core.api.Assertions.assertThat;```.
 
 Although static imports are generally forbidden in production code, the following are use cases for which static imports are permissible.
 
-    constants (including enum constants): such as those in java.nio.charset.StandardCharsets or org.springframework.core.annotation.MergedAnnotations.SearchStrategy
-    static factory methods for third-party DSLs: such as the methods in org.junit.platform.engine.discovery.DiscoverySelectors when used with the JUnit Platform Launcher API
+    constants (including enum constants): such as those in ```java.nio.charset.StandardCharsets``` or ```org.springframework.core.annotation.MergedAnnotations.SearchStrategy```
+    static factory methods for third-party DSLs: such as the methods in ```org.junit.platform.engine.discovery.DiscoverySelectors``` when used with the JUnit Platform Launcher API
 
-Wildcard imports such as import java.util.* or import static org.assertj.core.api.Assertions.* are forbidden, even in test code.
+Wildcard imports such as import ```java.util.*``` or ```import static org.assertj.core.api.Assertions.*``` are forbidden, even in test code.
 Java source file organization
 
 The following governs how the elements of a source file are organized:
 
-    static fields
-    normal fields
-    constructors
-    (private) methods called from constructors
-    static factory methods
-    JavaBean properties (i.e., getters and setters)
-    method implementations coming from interfaces
-    private or protected templates that get called from method implementations coming from interfaces
-    other methods
-    equals, hashCode, and toString
+    1. static fields
+    2. normal fields
+    3. constructors
+    4. (private) methods called from constructors
+    5. static factory methods
+    6. JavaBean properties (i.e., getters and setters)
+    7. method implementations coming from interfaces
+    8. private or protected templates that get called from method implementations coming from interfaces
+    9. other methods
+    10. equals, hashCode, and toString
 
 Note that private or protected methods called from method implementations should be placed immediately below the methods where they're used. In other words if there 3 interface method implementations with 3 private methods (one used from each), then the order of methods should include 1 interface and 1 private method in sequence, not 3 interface and then 3 private methods at the bottom.
 
 Above all, the organization of the code should feel natural.
-Formatting
-Braces
 
-Line wrapping
+## Formatting
+### Braces
+
+### Line wrapping
 
 90 characters is the preferred line length we aim for. In some cases the preferred length can be achieved by refactoring code slightly. In other cases it's just not possible.
 
@@ -106,29 +107,29 @@ The one big exception to the above line wrapping rules is Javadoc where we aim t
 
 When wrapping a lengthy expression, 90 characters is the length at which we aim to wrap. Put the separator symbols at the end of the line rather on the next line (comma separated arguments, etc). For instance:
 
-if (thisLengthyMethodCall(param1, param2) && anotherCheck() &&
+```if (thisLengthyMethodCall(param1, param2) && anotherCheck() &&
         yetAnotherCheck()) {
 
     // ....
-}
+}```
 
-Blank Lines
+### Blank Lines
 
 Add two blank lines before the following elements:
 
-    static {} block
-    Fields
-    Constructors
-    Inner classes
+    - static {} block
+    - Fields
+    - Constructors
+    - Inner classes
 
 Add one blank line after a method signature that is multiline, i.e.
 
-@Override
+```java @Override
 protected Object invoke(FooBarOperationContext context, 
         AnotherSuperLongName name) {
 
     // code here
-}
+}```
 
 For inner-classes, extra blank lines around fields and constructors are typically not added as the inner class is already separated by 2 lines, unless the inner class is more substantial in which case the 2 extra lines could still help with readability.
 Class declaration
@@ -145,6 +146,7 @@ Every constant is a static final field, but not all static final fields are cons
 
 Example:
 
+```java
 // Constants
 private static final Object NULL_HOLDER = new NullHolder();
 public static final int DEFAULT_PORT = -1;
@@ -152,8 +154,9 @@ public static final int DEFAULT_PORT = -1;
 // Not constants
 private static final ThreadLocal<Executor> executorHolder = new ThreadLocal<Executor>();
 private static final Set<String> internalAnnotationAttributes = new HashSet<String>();
+```
 
-Variable names
+### Variable names
 
 Avoid using single characters as variable names. For instance prefer Method method to Method m.
 Programming Practices
@@ -162,19 +165,19 @@ File history
     A file should look like it was crafted by a single author, not like a history of changes
     Don't artificially spread things out that belong together
 
-Organization of setter methods
+### Organization of setter methods
 
 Choose wisely where to add a new setter method; it should not be simply added at the end of the list. Perhaps the setter is related to another setter or relates to a group. In that case it should be placed near related methods.
 
     Setter order should reflect order of importance, not historical order
     Ordering of fields and setters should be consistent
 
-Ternary Operator
+### Ternary Operator
 
-Wrap the ternary operator within parentheses, i.e. return (foo != null ? foo : "default");
+Wrap the ternary operator within parentheses, i.e. ```java return (foo != null ? foo : "default");```
 
 Also make sure that the not null condition comes first.
-Null Checks
+### Null Checks
 
 Use the org.springframework.util.Assert.notNull static method to check that a method argument is not null. Format the exception message so that the name of the parameter comes first with its first character capitalized, followed by "must not be null". For instance
 
@@ -183,7 +186,7 @@ public void handle(Event event) {
     //...
 }
 
-Use of @Override
+### Use of @Override
 
 Always add @Override on methods overriding or implementing a method declared in a super type.
 Use of @since
@@ -191,10 +194,11 @@ Use of @since
     @since should be added to every new class with the version of the framework in which it was introduced
     @since should be added to any new public and protected methods of an existing class
 
-Utility classes
+### Utility classes
 
 A class that is only a collection of static utility methods must be named with a Utils suffix, must have a private default constructor, and must be abstract. Making the class abstract and providing a private default constructor prevent anyone from instantiating it. For example:
 
+```java
 public abstract MyUtils {
 
     private MyUtils() {
@@ -203,8 +207,9 @@ public abstract MyUtils {
 
     // static utility methods
 }
+```
 
-Field and method references
+### Field and method references
 
 A field of a class should always be referenced using this. A method of class, however, should never be referenced using this.
 Local variable type inference
@@ -215,6 +220,7 @@ Javadoc formatting
 
 The following template summarizes a typical use for the Javadoc of a method.
 
+```java
 /**
  * Parse the specified {@link Element} and register the resulting
  * {@link BeanDefinition BeanDefinition(s)}.
@@ -228,6 +234,7 @@ The following template summarizes a typical use for the Javadoc of a method.
  * @return the primary {@link BeanDefinition}
  */
 BeanDefinition parse(Element element, ParserContext parserContext);
+```
 
 In particular, please note:
 
@@ -238,6 +245,7 @@ In particular, please note:
 
 The Javadoc of a class has some extra rules that are illustrated by the sample below:
 
+```java
 /*
  * Interface used by the {@link DefaultBeanDefinitionDocumentReader} to handle custom,
  * top-level (directly under {@code <beans/>}) tags.
@@ -253,6 +261,7 @@ The Javadoc of a class has some extra rules that are illustrated by the sample b
  * @see NamespaceHandler
  * @see AbstractBeanDefinitionParser
  */
+```
 
     Each class must have a @since tag with the version in which the class was introduced.
     The order of tags for class-level Javadoc is: @author, @since, @param, @see, @deprecated.
